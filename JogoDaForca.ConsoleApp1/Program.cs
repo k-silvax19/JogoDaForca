@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography.X509Certificates;
+﻿using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
 namespace JogoDaForca.ConsoleApp1;
 
 class Program
@@ -11,14 +12,47 @@ class Program
             Console.WriteLine("Jogo da Forca");
             Console.WriteLine("============================");
 
-            string palavraAleatoria = PalavraAleatoria();
+            string palavraAleatoria = "CAJA";
 
+            Console.WriteLine(palavraAleatoria);
             char[] letrasAcertadas = new char[palavraAleatoria.Length];
 
             for (int caractere = 0; caractere < letrasAcertadas.Length; caractere++)
             {
                 letrasAcertadas[caractere] = '_';
             }
+
+            bool jogadorAcertouPalavra = false;
+
+            while (jogadorAcertouPalavra == false)
+            {
+                Console.WriteLine(letrasAcertadas);
+
+                Console.Write("Digite uma letra: ");
+                string? strLetra = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(strLetra))
+                {
+                    Console.WriteLine("Digite um caractere válido.");
+                    Console.ReadLine();
+                    continue;
+                }
+
+                char letraChute = char.ToUpper(Convert.ToChar(strLetra));
+
+                for (int contador = 0; contador < palavraAleatoria.Length; contador++)
+                {
+                    char letraAtual = palavraAleatoria[contador];
+
+                    if (letraChute == letraAtual)
+                    {
+                        letrasAcertadas[contador] = letraAtual;
+                    }
+                }
+
+                jogadorAcertouPalavra = palavraAleatoria == string.Join("", letrasAcertadas);
+            }
+
 
             Console.Write("Deseja continuar o jogo?");
             string? continuar = Console.ReadLine()?.ToUpper();
@@ -65,6 +99,10 @@ class Program
             "UVAIA"
         ];
 
-        int palavraAleatoria =
+        int indiceAleatorio = RandomNumberGenerator.GetInt32(palavras.Length);
+
+        string palavraAleatoria = palavras[indiceAleatorio];
+
+        return palavraAleatoria;
     }
 }
