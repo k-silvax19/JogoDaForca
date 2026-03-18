@@ -24,5 +24,4 @@ O jogo da forca e um classico, no jogo nós temos que adivinhar as palavras (ale
 - .NET SDK 10.0+
 
 
-
-![](./Docs/jogodaforca.gif)
+![](./docs/jogodaforca.gif)
