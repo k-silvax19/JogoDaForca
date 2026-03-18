@@ -8,6 +8,7 @@ class Program
 {
     static void Main(string[] args)
     {
+        Console.Clear();
         while (true)
         {
             string? dificuldadeSelecionada = ExibirCabecalho();
